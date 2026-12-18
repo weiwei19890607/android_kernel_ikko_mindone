@@ -579,7 +579,8 @@
 	};
 
 	panel2@0 {
-		compatible = "ch13721c,dsi,vdo,amoled";
+		/* mindone-cn: CN V06 LK only has 2 panels compiled in (panel1=ch13726a, panel2=sd5302h) */
+		compatible = "sd5302h,dsi,vdo,amoled";
 		reg = <0x01>;
 		reset-gpios = <&pio>, <0x55 0x00>;
 		avdd-en-gpios = <&pio>, <0x30 0x00>;
@@ -595,7 +596,7 @@
 	};
 
 	panel3@0 {
-		compatible = "sd5302h,dsi,vdo,amoled";
+		compatible = "ch13721c,dsi,vdo,amoled";
 		reg = <0x02>;
 		reset-gpios = <&pio>, <0x55 0x00>;
 		avdd-en-gpios = <&pio>, <0x30 0x00>;
@@ -613,7 +614,7 @@
 	ports {
 		port {
 			dsi_out: endpoint {
-				remote-endpoint = <&panel_in3>;
+				remote-endpoint = <&panel_in2>;
 			};
 		};
 	};
